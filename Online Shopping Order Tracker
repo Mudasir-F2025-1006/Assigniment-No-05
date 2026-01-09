@@ -1,0 +1,97 @@
+ #include <iostream>
+#include <vector>
+#include <fstream>
+using namespace std;
+
+ struct Order
+{
+    int orderID;
+    string customerName;
+    int items;
+    float price;
+};
+
+ int main()
+{
+    vector<Order> orders;
+    Order o;
+    int n;
+
+     cout << "Enter total number of orders: ";
+    cin >> n;
+
+     for(int i = 0; i < n; i++)
+    {
+        cout << endl << "Order " << i + 1 << endl;
+
+        cout << "Enter Order ID: ";
+        cin >> o.orderID;
+
+        cout << "Enter Customer Name: ";
+        cin >> o.customerName;
+
+        cout << "Enter Number of Items: ";
+        cin >> o.items;
+
+        cout << "Enter Price per Item: ";
+        cin >> o.price;
+
+         if(o.items <= 0 || o.price <= 0)
+        {
+            cout << "Invalid input! Try again." << endl;
+            i--;
+        }
+        else
+        {
+            orders.push_back(o);
+        }
+    }
+
+     ofstream file("priority_orders.txt");
+
+    if(file.is_open())
+    {
+        for(int i = 0; i < orders.size(); i++)
+        {
+            float totalAmount = orders[i].items * orders[i].price;
+
+            if(totalAmount > 5000)
+            {
+                file << orders[i].orderID << " "
+                     << orders[i].customerName << " "
+                     << totalAmount << endl;
+            }
+        }
+        file.close();
+        cout << endl << "Priority orders saved successfully." << endl;
+    }
+    else
+    {
+        cout << "File could not be opened!" << endl;
+    }
+
+     ifstream readFile("priority_orders.txt");
+
+    if(readFile.is_open())
+    {
+        int id;
+        string name;
+        float amount;
+
+        cout << endl << "Priority Orders:" << endl;
+
+        while(readFile >> id >> name >> amount)
+        {
+            cout << "Order ID: " << id
+                 << " Customer: " << name
+                 << " Total Amount: " << amount << endl;
+        }
+        readFile.close();
+    }
+    else
+    {
+        cout << "File could not be read!" << endl;
+    }
+
+    return 0;
+}

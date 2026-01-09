@@ -1,0 +1,87 @@
+#include <iostream>
+#include <vector>
+#include <fstream>
+using namespace std;
+
+ struct Employee
+{
+    int id;
+    string name;
+    float monthlySalary;
+};
+
+ int main()
+{
+    vector<Employee> employees;
+    Employee e;
+    int n;
+    float limit;
+
+     cout << "Enter number of employees: ";
+    cin >> n;
+
+     for(int i = 0; i < n; i++)
+    {
+        cout << endl << "Employee " << i + 1 << endl;
+        cout << "Enter ID: ";
+        cin >> e.id;
+
+        cout << "Enter Name: ";
+        cin >> e.name;
+
+        cout << "Enter Monthly Salary: ";
+        cin >> e.monthlySalary;
+
+        employees.push_back(e);
+    }
+
+     cout << endl << "Enter yearly salary limit: ";
+    cin >> limit;
+
+     ofstream file("high_salary.txt");
+
+    if(file.is_open())
+    {
+        for(int i = 0; i < employees.size(); i++)
+        {
+            float yearlySalary = employees[i].monthlySalary * 12;
+
+            if(yearlySalary > limit)
+            {
+                file << employees[i].id << " "
+                     << employees[i].name << " "
+                     << yearlySalary << endl;
+            }
+        }
+        file.close();
+        cout << "Data saved successfully." << endl;
+    }
+    else
+    {
+        cout << "File could not be opened!" << endl;
+    }
+
+     ifstream readFile("high_salary.txt");
+
+    if(readFile.is_open())
+    {
+        cout << endl << "High Salary Employees:" << endl;
+        int id;
+        string name;
+        float salary;
+
+        while(readFile >> id >> name >> salary)
+        {
+            cout << "ID: " << id
+                 << " Name: " << name
+                 << " Yearly Salary: " << salary << endl;
+        }
+        readFile.close();
+    }
+    else
+    {
+        cout << "File could not be read!" << endl;
+    }
+
+    return 0;
+}
